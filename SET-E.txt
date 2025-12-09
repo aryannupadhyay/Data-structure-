@@ -1,0 +1,237 @@
+SET-E
+Q1. Write a program to delete an element in doubly linked list.
+#include<iostream.h>
+#include<conio.h>
+#include<stdlib.h>
+
+struct Node {
+    int data;
+    Node *next;
+    Node *prev;
+};
+
+Node* insertEnd(Node *head, int x) {
+    Node *temp = new Node;
+    temp->data = x;
+    temp->prev = NULL;
+    temp->next = NULL;
+    
+    if(head == NULL) return temp;
+    
+    Node *p = head;
+    while(p->next != NULL) p = p->next;
+    p->next = temp;
+    temp->prev = p;
+    return head;
+}
+
+Node* deleteElement(Node *head, int key) {
+    if(head == NULL) {
+        cout<<"List Empty"<<endl;
+        return head;
+    }
+    
+    Node *temp = head;
+    
+    // Delete head
+    if(temp->data == key) {
+        head = head->next;
+        if(head != NULL) head->prev = NULL;
+        delete temp;
+        cout<<"Deleted: "<<key<<endl;
+        return head;
+    }
+    
+    // Search and delete
+    while(temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+    
+    if(temp == NULL) {
+        cout<<"Element not found"<<endl;
+        return head;
+    }
+    
+    temp->prev->next = temp->next;
+    if(temp->next != NULL) temp->next->prev = temp->prev;
+    cout<<"Deleted: "<<key<<endl;
+    delete temp;
+    return head;
+}
+
+int display(Node *head) {
+    Node *p = head;
+    cout<<"List: ";
+    while(p != NULL) {
+        cout<<p->data<<" ";
+        p = p->next;
+    }
+    cout<<endl;
+    return 0;
+}
+
+int main() {
+    clrscr();
+    
+    Node *head = NULL;
+    int n, x, key;
+    
+    cout<<"How many values to INSERT? ";
+    cin>>n;
+    
+    cout<<"Enter "<<n<<" values:"<<endl;
+    for(int i=0; i<n; i++) {
+        cin>>x;
+        head = insertEnd(head, x);
+    }
+    
+    cout<<"Before DELETE:"<<endl;
+    display(head);
+    
+    cout<<"Enter element to DELETE: ";
+    cin>>key;
+    
+    head = deleteElement(head, key);
+    
+    cout<<"After DELETE:"<<endl;
+    display(head);
+    
+    getch();
+    return 0;
+}
+
+
+Q2. Write a program to implement POP operation in stack using Link List.
+#include<iostream.h>
+#include<conio.h>
+#include<stdlib.h>
+
+struct Node {
+    int data;
+    Node *next;
+};
+
+Node* push(Node *top, int x) {
+    Node *temp = new Node;
+    temp->data = x;
+    temp->next = top;
+    return temp;
+}
+
+Node* pop(Node *top) {
+    if(top == NULL) {
+        cout<<"Stack Underflow"<<endl;
+        return top;
+    }
+    cout<<"Popped: "<<top->data<<endl;
+    Node *temp = top;
+    top = top->next;
+    delete temp;
+    return top;
+}
+
+int display(Node *top) {
+    Node *p = top;
+    cout<<"Stack: ";
+    while(p != NULL) {
+        cout<<p->data<<" ";
+        p = p->next;
+    }
+    cout<<endl;
+    return 0;
+}
+
+int main() {
+    clrscr();
+    
+    Node *top = NULL;
+    int n, x;
+    
+    cout<<"How many values to PUSH? ";
+    cin>>n;
+    
+    cout<<"Enter "<<n<<" values:"<<endl;
+    for(int i=0; i<n; i++) {
+        cin>>x;
+        top = push(top, x);
+    }
+    
+    cout<<"Before POP:"<<endl;
+    display(top);
+    
+    top = pop(top);
+    
+    cout<<"After POP:"<<endl;
+    display(top);
+    
+    getch();
+    return 0;
+}
+
+
+Q3. Write a program to implement INSERT operation in Queue using Array.
+#include<iostream.h>
+#include<conio.h>
+
+#define MAX 5
+
+struct Queue {
+    int arr[MAX];
+    int front, rear;
+};
+
+int initQueue(Queue &q) {
+    q.front = -1;
+    q.rear = -1;
+    return 1;
+}
+
+int insert(Queue &q, int x) {
+    if(q.rear == MAX-1) {
+        cout<<"Queue Overflow"<<endl;
+        return 0;
+    }
+    if(q.front == -1) q.front = 0;
+    q.rear++;
+    q.arr[q.rear] = x;
+    cout<<"Inserted: "<<x<<endl;
+    return 1;
+}
+
+int display(Queue &q) {
+    if(q.front == -1) {
+        cout<<"Queue Empty"<<endl;
+        return 0;
+    }
+    cout<<"Queue (front->rear): ";
+    for(int i=q.front; i<=q.rear; i++) {
+        cout<<q.arr[i]<<" ";
+    }
+    cout<<endl;
+    return 1;
+}
+
+int main() {
+    clrscr();
+    
+    Queue q;
+    initQueue(q);
+    
+    int n, x;
+    cout<<"How many values to INSERT? ";
+    cin>>n;
+    
+    cout<<"Enter "<<n<<" values:"<<endl;
+    for(int i=0; i<n; i++) {
+        cin>>x;
+        insert(q, x);
+    }
+    
+    cout<<"Queue after INSERT:"<<endl;
+    display(q);
+    
+    getch();
+    return 0;
+}
+
+
